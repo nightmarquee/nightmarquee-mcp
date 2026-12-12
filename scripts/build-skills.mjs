@@ -193,8 +193,8 @@ ${served ? shadcnSection(p.slug) : ""}Build the page, then compare it with the d
 /** The engine's own words when it finds no browser (0.1.22, seen in a node:24 container). */
 const NO_BROWSER = "No Chrome, Chromium, Edge, or Brave installation found";
 
-/** The lead skill (R2 to R9) and its fix text (R41). */
-function aiLookTest(aiLook) {
+/** The lead skill (R2 to R9) and its fix text (R41). The o11 kit carries the same two files (o11 kit design R2). */
+export function aiLookTest(aiLook = AI_LOOK) {
   const v = aiLook.detectorVersion;
   const [desktop, mobile] = aiLook.viewports;
   const env = "IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_NO_UPDATE_CHECK=1";
@@ -215,7 +215,7 @@ This skill runs the AI-look test: it finds the signs that a page was made by AI 
 
 ## Local check
 
-1. Find the address. Use the dev server that is already running (its terminal shows the URL, often http://localhost:3000). If none is running, start the project's own (\`npm run dev\` or its \`package.json\` script) and wait for the ready line.
+1. Find the address. Use the dev server that is already running (its terminal shows the URL, often \`localhost:3000\`). If none is running, start the project's own (\`npm run dev\` or its \`package.json\` script) and wait for the ready line.
 2. Get the platform: \`node -p "process.platform + '-' + process.arch"\`. Use the command from its row. Do not install anything globally.
 
 | platform | command |
@@ -257,14 +257,14 @@ When the site has a public address (deployed, or a preview link anyone can open)
 
 ## Public check
 
+No \`check_site\` tool: \`connect.md\` beside this file says how to add the server, or check without it.
+
 With the NightMarquee MCP server (${REMOTE}) and a connected account:
 
 1. \`check_site\` with \`url\`. Leave publish off unless the user asks for a public result.
 2. \`get_job\` with the job id. While the status is queued or running, wait \`retryAfterSeconds\` and call it again.
 3. Show the score, the result link, and the problems most severe first, each with its \`fix\`. In a chat host, give all the fixes as one block the user can paste into their builder (Lovable, Bolt, v0 or similar).
 4. A job with an \`error\`: show its message.
-
-Without the MCP server, the user can enter the address at https://slop.nightmarquee.com, with no account. Its box that adds the result to the public board starts ticked: they untick it to keep the result private.
 
 A localhost or private address cannot be checked from a chat host: the check needs a public address. A preview behind a sign-in cannot be checked either, and Vercel's previews usually ask for one. Use a preview link anyone can open, or the production address. ${VERCEL_PLAN_LINE}
 
@@ -285,7 +285,27 @@ Local checks do not count against any limit. When \`check_site\` refuses with \`
       "",
     ].join("\n"),
   };
-  return [main, fixes];
+  // How to add the server, beside the skill so the skill stays under its size limit (o11 kit design R13).
+  const connect = {
+    path: "skills/nightmarquee-ai-look-test/connect.md",
+    content: `# Connect the NightMarquee server
+
+The public check needs NightMarquee's MCP server, ${REMOTE}, and a NightMarquee account. A free account is enough.
+
+- Claude Code: \`claude mcp add --transport http nightmarquee ${REMOTE}\`
+- Codex: \`codex mcp add nightmarquee --url ${REMOTE}\`
+- Claude, ChatGPT, Cursor or VS Code: the steps on ${SITE}/mcp
+
+Some hosts show a new server's tools only in a new session. If \`check_site\` is still missing after adding it, say so and ask the user to start one.
+
+The first call opens a NightMarquee sign-in in the browser. Never ask for a code, a password or a token in chat.
+
+## Without the server
+
+The user can enter the address at https://slop.nightmarquee.com, with no account. Before they submit, tell them its box that adds the result to the public board starts ticked, and that they untick it to keep the result private.
+`,
+  };
+  return [main, fixes, connect];
 }
 
 /**

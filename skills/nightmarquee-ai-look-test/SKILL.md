@@ -15,7 +15,7 @@ This skill runs the AI-look test: it finds the signs that a page was made by AI 
 
 ## Local check
 
-1. Find the address. Use the dev server that is already running (its terminal shows the URL, often http://localhost:3000). If none is running, start the project's own (`npm run dev` or its `package.json` script) and wait for the ready line.
+1. Find the address. Use the dev server that is already running (its terminal shows the URL, often `localhost:3000`). If none is running, start the project's own (`npm run dev` or its `package.json` script) and wait for the ready line.
 2. Get the platform: `node -p "process.platform + '-' + process.arch"`. Use the command from its row. Do not install anything globally.
 
 | platform | command |
@@ -61,14 +61,14 @@ When the site has a public address (deployed, or a preview link anyone can open)
 
 ## Public check
 
+No `check_site` tool: `connect.md` beside this file says how to add the server, or check without it.
+
 With the NightMarquee MCP server (https://mcp.nightmarquee.com/mcp) and a connected account:
 
 1. `check_site` with `url`. Leave publish off unless the user asks for a public result.
 2. `get_job` with the job id. While the status is queued or running, wait `retryAfterSeconds` and call it again.
 3. Show the score, the result link, and the problems most severe first, each with its `fix`. In a chat host, give all the fixes as one block the user can paste into their builder (Lovable, Bolt, v0 or similar).
 4. A job with an `error`: show its message.
-
-Without the MCP server, the user can enter the address at https://slop.nightmarquee.com, with no account. Its box that adds the result to the public board starts ticked: they untick it to keep the result private.
 
 A localhost or private address cannot be checked from a chat host: the check needs a public address. A preview behind a sign-in cannot be checked either, and Vercel's previews usually ask for one. Use a preview link anyone can open, or the production address. Vercel's free plan (Hobby) is for personal, non-commercial sites. A business site needs a paid Vercel plan.
 

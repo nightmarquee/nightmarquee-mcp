@@ -51,6 +51,7 @@ describe("buildSkills", () => {
   it("writes one guide skill and one skill per free prompt, none for paid ones", () => {
     expect(Object.keys(byPath).sort()).toEqual([
       "skills/nightmarquee-ai-look-test/SKILL.md",
+      "skills/nightmarquee-ai-look-test/connect.md",
       "skills/nightmarquee-ai-look-test/fixes.md",
       "skills/nightmarquee-build/SKILL.md",
       "skills/nightmarquee-glasshouse-nine/SKILL.md",
@@ -143,7 +144,7 @@ describe("the AI-look test skill", () => {
   const fixes = byPath["skills/nightmarquee-ai-look-test/fixes.md"];
 
   it("the committed ai-look skill files equal the generated ones", () => {
-    for (const file of ["SKILL.md", "fixes.md"]) {
+    for (const file of ["SKILL.md", "fixes.md", "connect.md"]) {
       const onDisk = readFileSync(new URL(`../skills/nightmarquee-ai-look-test/${file}`, import.meta.url), "utf8");
       expect(onDisk).toBe(byPath[`skills/nightmarquee-ai-look-test/${file}`]);
     }
