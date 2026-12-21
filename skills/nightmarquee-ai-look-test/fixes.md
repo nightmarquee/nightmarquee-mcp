@@ -2,7 +2,7 @@ A rule not listed here: use the detector's own description and say it has no Nig
 
 # AI-look test fixes
 
-The fix for each rule the AI-look test checks, for Impeccable 0.1.22. The id is `antipattern` in the detector's output and `rule` in `get_job`'s problems. "slop" rules make a page look AI-made and set the score; "quality" rules are about craft and are scored apart.
+The fix for each rule the AI-look test checks, for Impeccable 0.1.54. The id is `antipattern` in the detector's output and `rule` in `get_job`'s problems. "slop" rules make a page look AI-made and set the score; "quality" rules are about craft and are scored apart.
 
 ## ai-color-palette
 
@@ -240,9 +240,9 @@ Fix: Replace the large SVG scene built from primitive shapes with a photograph, 
 
 **Side-tab accent border** (slop)
 
-Goal: Cards stand apart without a thick coloured stripe down one side.
+Goal: Rounded cards stand apart without a coloured bar down one side.
 
-Fix: Remove the one-sided accent border. Separate cards with spacing, a hairline border on all sides or a subtle background change.
+Fix: Remove the bar down one side of the rounded box, whether it is a border, an inset shadow or a pseudo-element. Use a hairline border on all sides, a subtle background change or spacing instead.
 
 ## theater-slop-phrase
 
@@ -364,6 +364,14 @@ Goal: Text on colour stays crisp.
 
 Fix: Replace grey text on coloured backgrounds with a darker shade of that colour, or white or near-white.
 
+## hard-offset-shadow
+
+**Hard offset shadow** (quality)
+
+Goal: Solid, unblurred shadows only where the design calls for that look.
+
+Fix: Keep it if the bold flat style is intended. Otherwise use a soft neutral shadow, or none.
+
 ## heading-rhythm
 
 **Heading crowded against the previous block** (quality)
@@ -372,6 +380,14 @@ Goal: Each heading sits closer to its own content than to the block above.
 
 Fix: Increase the space above headings so it is larger than the space below them.
 
+## hover-layout-shift
+
+**Layout shifts on hover or focus** (quality)
+
+Goal: Nothing around a control moves when it is hovered or focused.
+
+Fix: Keep every state the same size as at rest. Change colour, shadow, outline or transform on hover instead of border width, padding, margin or font weight, or reserve the room at rest with a transparent border.
+
 ## justified-text
 
 **Justified text** (quality)
@@ -379,14 +395,6 @@ Fix: Increase the space above headings so it is larger than the space below them
 Goal: Even word spacing in narrow columns.
 
 Fix: Use text-align: left, or add hyphens: auto if the text must stay justified.
-
-## layout-transition
-
-**Layout property animation** (quality)
-
-Goal: Smooth animation that doesn't make the browser re-lay out the page.
-
-Fix: Animate transform and opacity instead of width, height, padding or margin. For expanding panels, animate grid-template-rows.
 
 ## line-length
 
@@ -436,6 +444,14 @@ Goal: Headings in order, h1 then h2 then h3.
 
 Fix: Change the heading tags so no level is skipped, and style them with CSS instead of picking tags by size.
 
+## straggler
+
+**Straggler** (quality)
+
+Goal: Paragraphs that don't end on one lonely word.
+
+Fix: Set text-wrap: pretty on body copy, or edit the last sentence so its final line holds two words or more.
+
 ## text-occlusion
 
 **Text occluded by an overlapping element** (quality)
@@ -467,6 +483,14 @@ Fix: Set line-height to 1.5 to 1.7 for body text, and at least 1.1 for multi-lin
 Goal: Body text at a readable size.
 
 Fix: Set body text to at least 14px, ideally 16px.
+
+## unbalanced-heading
+
+**Unbalanced heading** (quality)
+
+Goal: Headings that wrap into lines of similar length.
+
+Fix: Set text-wrap: balance on headings, or shorten the heading so it fits on fewer lines.
 
 ## undersized-ui-text
 

@@ -20,11 +20,11 @@ This skill runs the AI-look test: it finds the signs that a page was made by AI 
 
 | platform | command |
 | --- | --- |
-| `darwin-arm64` | `npx -y @impeccable/cli-darwin-arm64@0.1.22` |
-| `darwin-x64` | `npx -y @impeccable/cli-darwin-x64@0.1.22` |
-| `linux-arm64` | `npx -y @impeccable/cli-linux-arm64@0.1.22` |
-| `linux-x64` | `npx -y @impeccable/cli-linux-x64@0.1.22` |
-| `win32-x64` | `npx -y @impeccable/cli-windows-x64@0.1.22` |
+| `darwin-arm64` | `npx -y @impeccable/cli-darwin-arm64@0.1.54` |
+| `darwin-x64` | `npx -y @impeccable/cli-darwin-x64@0.1.54` |
+| `linux-arm64` | `npx -y @impeccable/cli-linux-arm64@0.1.54` |
+| `linux-x64` | `npx -y @impeccable/cli-linux-x64@0.1.54` |
+| `win32-x64` | `npx -y @impeccable/cli-windows-x64@0.1.54` |
 
    A platform with no row (Windows on arm64, for one) cannot run the detector: say so and go to "When it cannot run".
 3. Run it once per width, from any folder:

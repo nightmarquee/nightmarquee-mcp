@@ -1,5 +1,5 @@
 {
-  "detectorVersion": "0.1.22",
+  "detectorVersion": "0.1.54",
   "viewports": [
     "1280x800",
     "390x844"
@@ -234,8 +234,8 @@
       "id": "side-tab",
       "name": "Side-tab accent border",
       "category": "slop",
-      "goal": "Cards stand apart without a thick coloured stripe down one side.",
-      "fix": "Remove the one-sided accent border. Separate cards with spacing, a hairline border on all sides or a subtle background change."
+      "goal": "Rounded cards stand apart without a coloured bar down one side.",
+      "fix": "Remove the bar down one side of the rounded box, whether it is a border, an inset shadow or a pseudo-element. Use a hairline border on all sides, a subtle background change or spacing instead."
     },
     {
       "id": "theater-slop-phrase",
@@ -343,6 +343,13 @@
       "fix": "Replace grey text on coloured backgrounds with a darker shade of that colour, or white or near-white."
     },
     {
+      "id": "hard-offset-shadow",
+      "name": "Hard offset shadow",
+      "category": "quality",
+      "goal": "Solid, unblurred shadows only where the design calls for that look.",
+      "fix": "Keep it if the bold flat style is intended. Otherwise use a soft neutral shadow, or none."
+    },
+    {
       "id": "heading-rhythm",
       "name": "Heading crowded against the previous block",
       "category": "quality",
@@ -350,18 +357,18 @@
       "fix": "Increase the space above headings so it is larger than the space below them."
     },
     {
+      "id": "hover-layout-shift",
+      "name": "Layout shifts on hover or focus",
+      "category": "quality",
+      "goal": "Nothing around a control moves when it is hovered or focused.",
+      "fix": "Keep every state the same size as at rest. Change colour, shadow, outline or transform on hover instead of border width, padding, margin or font weight, or reserve the room at rest with a transparent border."
+    },
+    {
       "id": "justified-text",
       "name": "Justified text",
       "category": "quality",
       "goal": "Even word spacing in narrow columns.",
       "fix": "Use text-align: left, or add hyphens: auto if the text must stay justified."
-    },
-    {
-      "id": "layout-transition",
-      "name": "Layout property animation",
-      "category": "quality",
-      "goal": "Smooth animation that doesn't make the browser re-lay out the page.",
-      "fix": "Animate transform and opacity instead of width, height, padding or margin. For expanding panels, animate grid-template-rows."
     },
     {
       "id": "line-length",
@@ -406,6 +413,13 @@
       "fix": "Change the heading tags so no level is skipped, and style them with CSS instead of picking tags by size."
     },
     {
+      "id": "straggler",
+      "name": "Straggler",
+      "category": "quality",
+      "goal": "Paragraphs that don't end on one lonely word.",
+      "fix": "Set text-wrap: pretty on body copy, or edit the last sentence so its final line holds two words or more."
+    },
+    {
       "id": "text-occlusion",
       "name": "Text occluded by an overlapping element",
       "category": "quality",
@@ -432,6 +446,13 @@
       "category": "quality",
       "goal": "Body text at a readable size.",
       "fix": "Set body text to at least 14px, ideally 16px."
+    },
+    {
+      "id": "unbalanced-heading",
+      "name": "Unbalanced heading",
+      "category": "quality",
+      "goal": "Headings that wrap into lines of similar length.",
+      "fix": "Set text-wrap: balance on headings, or shorten the heading so it fits on fewer lines."
     },
     {
       "id": "undersized-ui-text",
