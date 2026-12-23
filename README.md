@@ -42,7 +42,7 @@ The remote server at `https://mcp.nightmarquee.com/mcp` has these tools:
 - `get_design`: one design's build prompt for your coding tool, its live demo and whether a starter exists; pass a brand name to have the prompt use it
 - `get_footage`: short-lived download links for the clips and images a design's demo uses
 - `get_starter`: a short-lived link to the design's runnable Next.js starter project, with the steps to run it
-- `open_in_studio`: a link to the design's page on nightmarquee.com, where you can make your own version of its footage
+- `open_in_studio`: a link to the new studio on nightmarquee.com, where you make your own version of the design by asking for changes in a chat
 - `list_scenes`: the scenes your account has finished on nightmarquee.com
 - `get_account`: your plan, credit balance and what is left today
 - `check_site`: start NightMarquee's AI-look check of a public website

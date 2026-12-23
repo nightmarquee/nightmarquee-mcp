@@ -256,11 +256,13 @@ export function formatPrompt(body: PromptBody, slug: string): string {
     return `${body.text}${formatFootage(body, slug)}${footer}`;
   }
 
+  // The site says why: no account, no plan, or a prompt bought on its own and not opened yet. Only its words go here,
+  // since "comes with any plan" is the wrong thing to tell someone who already bought it.
   return [
     body.teaser ?? "",
     "",
-    `Locked: "${slug}" comes with any plan.`,
-    body.upsell?.message ?? "See plans:",
+    `Locked: "${slug}".`,
+    body.upsell?.message ?? "This prompt comes with any plan. See plans:",
     body.upsell?.pricingUrl ?? PRICING_URL,
   ]
     .join("\n")
