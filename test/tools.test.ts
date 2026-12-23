@@ -89,6 +89,32 @@ const withFootage = (over: Partial<PromptBody> = {}): PromptBody => ({
   ...over,
 });
 
+describe("formatPrompt on a locked prompt", () => {
+  it("gives the site's reason alone, so a buyer who has not opened the prompt is not told to get a plan", () => {
+    const out = formatPrompt(
+      {
+        entitled: false,
+        tier: "unlimited",
+        teaser: "A hero.",
+        upsell: {
+          pricingUrl: "https://nightmarquee.com/p/isola",
+          message: "You bought this prompt. Open it on its scene page first, then ask for it again:",
+        },
+      },
+      "isola"
+    );
+    expect(out).toBe(
+      'A hero.\n\nLocked: "isola".\nYou bought this prompt. Open it on its scene page first, then ask for it again:\nhttps://nightmarquee.com/p/isola'
+    );
+    expect(out).not.toMatch(/any plan/);
+  });
+
+  it("says it comes with any plan when the site gave no reason", () => {
+    const out = formatPrompt({ entitled: false, tier: "unlimited" }, "isola");
+    expect(out).toBe('Locked: "isola".\nThis prompt comes with any plan. See plans:\nhttps://nightmarquee.com/pricing?ref=mcp');
+  });
+});
+
 describe("formatPrompt with footage", () => {
   it("tells the agent to download every clip into public/ before the links expire, then build", () => {
     const out = formatPrompt(withFootage(), "isola");

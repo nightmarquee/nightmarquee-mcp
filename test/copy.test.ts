@@ -23,3 +23,18 @@ describe("package copy", () => {
     expect(lines).toEqual([]);
   });
 });
+
+// npm shows the README until the next publish, so its tool lines must say what the remote server does now.
+describe("README tool list", () => {
+  const readme = readFileSync(join(src, "..", "README.md"), "utf8");
+
+  it("says open_in_studio links to the new studio, not to the design's page", () => {
+    const line = readme.split("\n").find((l) => l.startsWith("- `open_in_studio`"));
+    expect(line).toContain("a link to the new studio on nightmarquee.com");
+    expect(line).not.toContain("the design's page");
+  });
+
+  it.each(["create_scene", "start_photo_upload", "add_photo_from_url", "quote", "confirm_spend", "pick_take"])("does not offer the removed tool %s", (tool) => {
+    expect(readme).not.toContain(`\`${tool}\``);
+  });
+});

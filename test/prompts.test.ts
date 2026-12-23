@@ -157,7 +157,7 @@ describe("registerCatalogPrompts", () => {
     const result = await registered[0].cb({});
     const text = result.messages[0].content.text;
     expect(text).toContain("The first four lines.");
-    expect(text).toContain('Locked: "isola" comes with any plan.');
+    expect(text).toContain('Locked: "isola".\nUnlock every drop:');
     expect(text).toContain("https://nightmarquee.com/pricing?ref=mcp");
   });
 
