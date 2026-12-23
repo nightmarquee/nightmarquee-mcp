@@ -72,7 +72,7 @@ Each of these is its own skill:
 - `nightmarquee-put-online`: a private git repo, Vercel, or both.
 - `nightmarquee-ai-look-test`: check a site for the AI look and fix what the check finds.
 
-Free designs need no account. Starters and footage need a connected account, and paid designs need a plan. A tool that needs an account says so, and your MCP client opens the sign-in; if it does not, connect NightMarquee from the client's MCP settings.
+Free designs need no account. Starters and footage need a connected account, and paid designs need a plan, unless the account already owns that design's prompt. A tool that needs an account says so, and your MCP client opens the sign-in; if it does not, connect NightMarquee from the client's MCP settings.
 
 ## Without the MCP server
 

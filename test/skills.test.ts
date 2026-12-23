@@ -109,7 +109,8 @@ describe("buildSkills", () => {
 
   it("says a paid design needs a plan, and a brand is a site name of up to 24 characters", () => {
     const guide = byPath["skills/nightmarquee/SKILL.md"];
-    expect(guide).toMatch(/paid designs need a plan/i);
+    expect(guide).toMatch(/paid designs need a plan, unless the account already owns that design's prompt/i);
+    expect(byPath["skills/nightmarquee-build/SKILL.md"]).toContain("A paid design needs a connected account with a plan, or one that already owns its prompt;");
     expect(guide).toContain("up to 24 characters");
   });
 

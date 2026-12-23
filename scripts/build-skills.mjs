@@ -135,7 +135,7 @@ Each of these is its own skill:
 - \`nightmarquee-put-online\`: a private git repo, Vercel, or both.
 - \`nightmarquee-ai-look-test\`: check a site for the AI look and fix what the check finds.
 
-Free designs need no account. Starters and footage need a connected account, and paid designs need a plan. A tool that needs an account says so, and your MCP client opens the sign-in; if it does not, connect NightMarquee from the client's MCP settings.
+Free designs need no account. Starters and footage need a connected account, and paid designs need a plan, unless the account already owns that design's prompt. A tool that needs an account says so, and your MCP client opens the sign-in; if it does not, connect NightMarquee from the client's MCP settings.
 
 ## Without the MCP server
 
@@ -346,7 +346,7 @@ This skill takes someone from "I want a portfolio site" to a chosen design and i
 
 1. \`search_designs\` with the person's own words as \`query\`, such as "portfolio" or "restaurant". Add \`tier: "free"\` if they want free designs only. If nothing matches, try one broader word or a category once, then ask them.
 2. Let them pick. Where the host shows the design picker, it already has the posters, clips and demo links: ask which one they like. Otherwise list each design with its title, free or paid, and its demo link (${SITE}/demo/<slug>). Do not pick for them.
-3. \`get_design\` with \`slug\`, \`tool\` for the editor you are in (lovable, bolt, cursor, claude or codex) and \`brand\` for their brand or site name, up to 24 characters. A paid design needs a connected account with a plan; if the tool refuses, tell them in its words.
+3. \`get_design\` with \`slug\`, \`tool\` for the editor you are in (lovable, bolt, cursor, claude or codex) and \`brand\` for their brand or site name, up to 24 characters. A paid design needs a connected account with a plan, or one that already owns its prompt; if the tool refuses, tell them in its words.
 4. Read \`starter.available\` in the result.
    - If it is true and you can run shell commands, offer to run the starter on their computer with the \`nightmarquee-run-locally\` skill.
    - If \`starter.available\` is false, build from the prompt and do not offer a starter.
